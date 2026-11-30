@@ -13,8 +13,13 @@
 
 <header>
 
+    <button class="theme-button" type="button" aria-label="Farbmodus wechseln">
+        <img src="images/icons/lightmode.svg" alt="Farbmodus zu dunkel wechseln">
+
+    </button>
+
     <nav>
-        <a href="index.html">Il bialetti</a>
+        <a href="index.html" class="active">Il bialetti</a>
         <a href="about.html">La barista</a>
         <a href="contact.html">Contatto</a>
     </nav>
@@ -24,11 +29,26 @@
 <main>
 
     <section class="hero">
-        <h1>BIALETTI</h1>
-        <p>MOKA EXCLUSIVE</p>
+
+        <div class="hero-text">
+            <h1>BIALETTI</h1>
+            <p>MOKA EXCLUSIVE</p>
+        </div>
+
+        <img src="images/il-bialetti/bialetti-rosa.png" alt="Rosafarbene Bialetti Kaffeekanne">
+
     </section>
 
-    <section>
+    <div class="story">
+
+    <div class="illustrations">
+        <img src="images/illustrations/kaffeekanne.png" alt="Bialetti Figur mit Kaffeekanne">
+        <img src="images/illustrations/trinken.png" alt="Bialetti Figur trinkt Kaffee">
+        <img src="images/illustrations/kaffeetasse.png" alt="Bialetti Figur mit Kaffeetasse">
+
+    </div>
+
+    <section class="dolcevita">
         <h2>DOLCE VITA</h2>
         <p>Die Geschichte der Bialetti beginnt 1933 in Italien. Damals entwickelte Alfonso Bialetti die Moka Express, eine kleine Kaffeekanne aus Aluminium, die den Kaffeegenuss zu Hause revolutionierte. Plötzlich brauchte es keine grosse Kaffeemaschine mehr, um einen kräftigen, aromatischen Kaffee zuzubereiten.</p>
 
@@ -37,48 +57,58 @@
         <p>Bis heute steht die Moka Express für viel mehr als nur Kaffee. Sie verkörpert ein kleines Stück Dolce Vita: den Duft von frisch gebrühtem Kaffee, einen gemütlichen Morgen und die Kunst, sich für die einfachen Dinge im Leben Zeit zu nehmen.</p>
     </section>
 
-    <section>
+    <section class="coffeepink">
         <h2>KAFFEE IN ROSA</h2>
         <p>Schon seit meiner Kindheit gehört der Duft von frisch gebrühtem Bialetti Kaffee für mich einfach dazu. Besonders die gemütlichen Morgen, an denen mein Vater in aller Ruhe seinen Kaffee zubereitete, sind mir in Erinnerung geblieben.</p>
 
         <p>Heute ist Kaffee auch für mich ein kleines tägliches Ritual. Und weil ich Farben liebe und sie das Leben viel fröhlicher machen, war es klar, dass ich eine rosa Kaffeekanne von Bialetti besitzen möchte. Sie kocht natürlich denselben Kaffee wie eine silberne, jedoch vermittelt es das Gefühl von etwas Besonderem. Und das sollte Kaffee auch sein.</p>
     </section>
 
-    <section>
-        <h2>SO FUNKTIONIERT'S</h2>
-        <div class="anleitung-grid">
+</div>
 
-            <div class="schritt">
+    <section class="instructions">
+
+        <h2>SO FUNKTIONIERT'S</h2>
+
+        <div class="instructions-grid">
+
+            <div class="step">
+                <img src="images/il-bialetti/01.png" alt="Wasser einfüllen">
                 <p>01</p>
                 <h3>Wasser einfüllen</h3>
                 <p>Bis knapp unter das Ventil.</p>
             </div>
 
-            <div class="schritt">
+            <div class="step">
+                <img src="images/il-bialetti/02.png" alt="Kaffeepulver einfüllen">
                 <p>02</p>
                 <h3>Kaffeepulver einfüllen</h3>
                 <p>Ca. 1-2 kleine Löffel, nicht pressen.</p>
             </div>
 
-            <div class="schritt">
+            <div class="step">
+                <img src="images/il-bialetti/03.png" alt="Zusammenschrauben">
                 <p>03</p>
                 <h3>Zusammenschrauben</h3>
                 <p>Erhitzen auf moderater Stufe.</p>
             </div>
 
-            <div class="schritt">
+            <div class="step">
+                <img src="images/il-bialetti/04.png" alt="Kaffee ist fertig">
                 <p>04</p>
                 <h3>Kaffee ist fertig</h3>
                 <p>Bialetti raucht und rauscht, wenn der Kaffee fertig ist.</p>
             </div>
 
-            <div class="schritt">
+            <div class="step">
+                <img src="images/il-bialetti/05.png" alt="Kaffee geniessen">
                 <p>05</p>
                 <h3>Kaffee geniessen</h3>
                 <p>Nach Wunsch mit Milch, Zucker verfeinern.</p>
             </div>
 
-            <div class="schritt">
+            <div class="step">
+                <img src="images/il-bialetti/06.png" alt="Abwaschen, verräumen">
                 <p>06</p>
                 <h3>Abwaschen, verräumen</h3>
                 <p>Abkühlen lassen, zerlegen und mit warmem Wasser reinigen.</p>
@@ -91,7 +121,7 @@
 
 <footer>
 
-    <div class="footer-links">
+    <div class="footer-left">
         <a href="contact.html">Contatto</a>
         <a href="impressum.html">Impressum</a>
     </div>

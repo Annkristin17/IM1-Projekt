@@ -1,0 +1,248 @@
+/* SCHRIFTARTEN */
+
+@font-face {
+    font-family: 'Roboto';
+    src: url("../fonts/roboto-regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/roboto-bold.ttf');
+    font-weight: 700;
+}
+
+ /* VARIABLEN - LIGHT MODE */
+
+ :root {
+     /*SCHRIFT*/
+     --font-family: 'Roboto', sans-serif;
+     --font-regular: 400;
+     --font-bold: 700;
+
+  /* FARBEN LIGHT MODE */   
+      --background-2: #F8F3E9;
+      --text-2: #30272C;
+      --text-1: #FFFFFF;
+      --primary: #EDBCDB;
+      --background-1: #803F59;
+ }
+
+/* GRUNDEINSTELLUNGEN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family), sans-serif;
+    font-weight: var(--font-regular);
+    background-color: var(--background-2);
+    color: var(--text-2);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-weight: var(--font-bold);
+     
+}
+
+/* NAVIGATION */
+
+header  {
+    background-color: var(--background-1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 116px 6.5% 0 11%;
+}
+
+nav {
+    display: flex;
+    gap: 60px;
+}
+
+nav a {
+    color: var(--text-2);
+    font-size: 28px;
+    font-weight: var(--font-bold);
+    text-decoration: none;
+}
+
+nav a.active {
+    color: var(--primary);
+}
+
+/* DARK MODE SYMBOL EINSTELLUNGEN */
+.theme-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.theme-button img {
+    width: 60px;
+    display: block;
+}
+
+/* HERO SECTION */
+
+   .hero {
+      background-color: var(--background-1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 11%;
+      padding-right: 2%;
+   }
+
+   .hero-text {
+      color: var(--primary);
+      margin-top: 100px;
+   }
+
+   .hero h1 {
+       font-size: 150px;
+       line-height: 1;
+       margin: 0;
+   }
+
+   .hero p {
+       font-size: 40px;
+       font-weight: var(--font-bold);
+       line-height: 1;
+       margin: 15px 0 0 0;
+       padding-left: 7px;
+   }
+
+   .hero img {
+       width: 50%;
+       max-width: 672px;
+       height: auto;
+       filter: drop-shadow(-236px 105px 50px rgba(0, 0, 0, 0.4));
+   }
+
+   /* STORY SECTION */
+
+.story {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    column-gap: 4%;
+    row-gap: 100px;
+    padding: 150px 11%;
+}
+
+.illustrations {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 75px;
+}
+
+.illustrations img {
+    width: 100%;
+    max-width: 344px;
+    height: auto;
+    display: block;
+}
+
+.story h2 {
+    font-size: 64px;
+    line-height: 1;
+    margin-top: 0;
+}
+
+ .dolcevita {
+     grid-column: 2;
+     grid-row: 1;
+ }
+ 
+ .coffeepink {
+     grid-column: 2;
+     grid-row: 2;
+ }
+
+ /* INSTRUCTIONS SECTION (So funktioniert's) */
+
+ .instructions {
+     padding: 0 11% 150px;
+ }
+
+ .instructions h2 {
+     font-size: 64px;
+     line-height: 1;
+     text-align: center;
+     margin: 0 0 100px;
+ }
+
+.instructions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.step img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+ .step h3 {
+     font-size: 28px;
+     line-height: 1;
+     margin: 0 0 10px;
+ }
+ 
+ .step p {
+     margin: 0;
+ }
+ 
+ .step p:first-of-type {
+     font-size: 28px;
+     font-weight: var(--font-bold);
+     margin-top: 15px;
+ }
+
+ /* FOOTER */
+
+footer  {
+    background-color: var(--background-1);
+    color: var(--text-1);
+    padding: 100px 11% 120px;
+}
+
+.footer-left {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-left a {
+    color: var(--text-1);
+    text-decoration: none;
+}
+
+footer hr {
+    border: none;
+    border-top: 1px solid var(--text-1);
+    margin: 30px 0;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-bottom p:last-of-type {
+    font-size: 28px;
+    font-weight: var(--font-bold);
+}
