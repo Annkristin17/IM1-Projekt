@@ -20,6 +20,24 @@
      --font-regular: 400;
      --font-bold: 700;
 
+     /* SCHRIFTGRÖSSEN – DESKTOP */
+
+     --heading: 150px;
+     --h1: 96px;
+     --h2: 64px;
+     --h3: 40px;
+     --h4: 28px;
+     --paragraph: 20px;
+
+     /* SCHRIFTGRÖSSEN – MOBILE */
+
+     --heading-mobile: 75px;
+     --h1-mobile: 48px;
+     --h2-mobile: 32px;
+     --h3-mobile: 24px;
+     --h4-mobile: 20px;
+     --paragraph-mobile: 16px;
+
   /* FARBEN LIGHT MODE */   
       --background-2: #F8F3E9;
       --text-2: #30272C;
@@ -36,11 +54,11 @@
 
 body {
     margin: 0;
-    font-family: var(--font-family), sans-serif;
+    font-family: var(--font-family);
     font-weight: var(--font-regular);
     background-color: var(--background-2);
     color: var(--text-2);
-    font-size: 20px;
+    font-size: var(--paragraph);
     line-height: 1.5;
 }
 
@@ -66,7 +84,7 @@ nav {
 
 nav a {
     color: var(--text-2);
-    font-size: 28px;
+    font-size: var(--h4);
     font-weight: var(--font-bold);
     text-decoration: none;
 }
@@ -105,13 +123,13 @@ nav a.active {
    }
 
    .hero h1 {
-       font-size: 150px;
+       font-size: var(--heading);
        line-height: 1;
        margin: 0;
    }
 
    .hero p {
-       font-size: 40px;
+       font-size: var(--h3);
        font-weight: var(--font-bold);
        line-height: 1;
        margin: 15px 0 0 0;
@@ -150,7 +168,7 @@ nav a.active {
 }
 
 .story h2 {
-    font-size: 64px;
+    font-size: var(--h2);
     line-height: 1;
     margin-top: 0;
 }
@@ -172,7 +190,7 @@ nav a.active {
  }
 
  .instructions h2 {
-     font-size: 64px;
+     font-size: var(--h2);
      line-height: 1;
      text-align: center;
      margin: 0 0 100px;
@@ -193,7 +211,7 @@ nav a.active {
 }
 
  .step h3 {
-     font-size: 28px;
+     font-size: var(--h4);
      line-height: 1;
      margin: 0 0 10px;
  }
@@ -203,7 +221,7 @@ nav a.active {
  }
  
  .step p:first-of-type {
-     font-size: 28px;
+     font-size: var(--h4);
      font-weight: var(--font-bold);
      margin-top: 15px;
  }
@@ -243,6 +261,80 @@ footer hr {
 }
 
 .footer-bottom p:last-of-type {
-    font-size: 28px;
+    font-size: var(--h4);
     font-weight: var(--font-bold);
 }
+
+/* LA BARISTA */
+
+.about-page header {
+    background-color: var(--background-2);
+}
+
+.about-page h1 {
+    font-size: var(--heading);
+    line-height: 1;
+    color: var(--primary);
+    text-align: center;
+    margin: 150px 0 100px;
+}
+
+.about-text h2 {
+    font-size: var(--h2);
+    line-height: 1;
+    color: var(--primary);
+    margin: 0 0 30px;
+}
+
+.about-text h3 {
+    font-size: var(--h4);
+    line-height: 1.5;
+    color: var(--primary);
+    margin: 50px 0 20px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    column-gap: 7%;
+    padding: 0 11% 150px 16%;
+}
+
+.about img {
+    width: 100%;
+    height: auto;
+    margin-top: 68px;
+    display: block;
+}
+
+.favorites {
+    list-style-image: url("../images/icons/star.svg");
+    padding-left: 50px;
+}
+
+.favorites li {
+    padding-left: 10px;
+    margin-bottom: 25px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
