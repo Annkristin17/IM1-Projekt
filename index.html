@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bialetti – Moka Exclusive</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme-toggle.js" defer></script>
+    <script src="js/burgermenu.js" defer></script>
+    <!-- defer führt erst aus wenn HTML eingelesen ist -->
 </head>
 
 
@@ -13,12 +16,19 @@
 
 <header>
 
-    <button class="theme-button" type="button" aria-label="Farbmodus wechseln">
+    <button id="toggle-theme" class="theme-button" type="button" aria-label="Farbmodus wechseln">
         <img src="images/icons/lightmode.svg" alt="Farbmodus zu dunkel wechseln">
 
     </button>
 
-    <nav>
+    <button class="burger-button" type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="main-nav">
+        <img src="images/icons/burgermenu-light.svg" alt="Menü Mobile">
+    </button>
+
+    <nav id="main-nav">
         <a href="index.html" class="active">Il bialetti</a>
         <a href="about.html">La barista</a>
         <a href="contact.html">Contatto</a>
@@ -50,9 +60,8 @@
 
     <section class="dolcevita">
         <h2>DOLCE VITA</h2>
-        <p>Die Geschichte der Bialetti beginnt 1933 in Italien. Damals entwickelte Alfonso Bialetti die Moka Express, eine kleine Kaffeekanne aus Aluminium, die den Kaffeegenuss zu Hause revolutionierte. Plötzlich brauchte es keine grosse Kaffeemaschine mehr, um einen kräftigen, aromatischen Kaffee zuzubereiten.</p>
-
-        <p>Mit ihrer unverwechselbaren achteckigen Form wurde die Bialetti schnell zu einem Klassiker. Über Generationen hinweg fand sie ihren Platz in italienischen Küchen und wurde zu einem Symbol für Tradition, Genuss und das italienische Lebensgefühl.</p>
+        <p>Die Geschichte der Bialetti beginnt 1933 in Italien. Damals entwickelte Alfonso Bialetti die Moka Express, eine kleine Kaffeekanne aus Aluminium, die den Kaffeegenuss zu Hause revolutionierte. Plötzlich brauchte es keine grosse Kaffeemaschine mehr, um einen kräftigen, aromatischen Kaffee zuzubereiten.
+        <br> Mit ihrer unverwechselbaren achteckigen Form wurde die Bialetti schnell zu einem Klassiker. Über Generationen hinweg fand sie ihren Platz in italienischen Küchen und wurde zu einem Symbol für Tradition, Genuss und das italienische Lebensgefühl.</p>
 
         <p>Bis heute steht die Moka Express für viel mehr als nur Kaffee. Sie verkörpert ein kleines Stück Dolce Vita: den Duft von frisch gebrühtem Kaffee, einen gemütlichen Morgen und die Kunst, sich für die einfachen Dinge im Leben Zeit zu nehmen.</p>
     </section>

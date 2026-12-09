@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La barista</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-toggle.js" defer></script>
+  <script src="js/burgermenu.js" defer></script>
+  <!-- defer führt erst aus wenn HTML eingelesen ist -->
 </head>
 
 
@@ -13,12 +16,19 @@
 
 <header>
 
-  <button class="theme-button" type="button" aria-label="Farbmodus wechseln">
+    <button id="toggle-theme" class="theme-button" type="button" aria-label="Farbmodus wechseln">
     <img src="images/icons/lightmode.svg" alt="Farbmodus zu dunkel wechseln">
 
   </button>
 
-  <nav>
+  <button class="burger-button" type="button"
+          aria-label="Menü öffnen"
+          aria-expanded="false"
+          aria-controls="main-nav">
+    <img src="images/icons/burgermenu-light.svg" alt="Menü Mobile">
+  </button>
+
+  <nav id="main-nav">
     <a href="index.html">Il bialetti</a>
     <a href="about.html" class="active">La barista</a>
     <a href="contact.html">Contatto</a>
@@ -31,7 +41,7 @@
   <h1>LA BARISTA</h1>
 
   <section class="about">
-    <img src="images/la-barista/barista.png" alt="Porträt der Barista">
+    <img src="images/la-barista/labarista.png" alt="Porträt der Barista">
 
     <div class="about-text">
 
@@ -44,8 +54,8 @@
 
       <h3>Meine Lieblinge im rosaroten Bialetti</h3>
 
-      <ul class="favorites">
-        <li>Arabica Kaffeepulver aus der Migros</li>
+      <ul class="favorites"> <!-- untergeordnete Liste -->
+        <li>Arabica Kaffeepulver aus der Migros</li> <!-- listenelement -->
         <li>Kaffeepulver aus Boquete, Panama</li>
       </ul>
 

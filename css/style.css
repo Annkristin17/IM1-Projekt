@@ -12,7 +12,7 @@
     font-weight: 700;
 }
 
- /* VARIABLEN - LIGHT MODE */
+ /* VARIABLEN */
 
  :root {
      /*SCHRIFT*/
@@ -21,29 +21,40 @@
      --font-bold: 700;
 
      /* SCHRIFTGRÖSSEN – DESKTOP */
-
-     --heading: 150px;
-     --h1: 96px;
-     --h2: 64px;
-     --h3: 40px;
-     --h4: 28px;
-     --paragraph: 20px;
+     --heading: 9.375rem;      /* 150px */
+     --h1: 6rem;               /* 96px */
+     --h2: 4rem;               /* 64px */
+     --h3: 2.5rem;             /* 40px */
+     --h4: 1.75rem;            /* 28px */
+     --paragraph: 1.25rem;     /* 20px */
 
      /* SCHRIFTGRÖSSEN – MOBILE */
+     --heading-mobile: 4.69rem;   /* 75px */
+     --h1-mobile: 3rem;             /* 48px */
+     --h2-mobile: 2rem;             /* 32px */
+     --h3-mobile: 1.5rem;           /* 24px */
+     --h4-mobile: 1.25rem;          /* 20px */
+     --paragraph-mobile: 1rem;      /* 16px */
 
-     --heading-mobile: 75px;
-     --h1-mobile: 48px;
-     --h2-mobile: 32px;
-     --h3-mobile: 24px;
-     --h4-mobile: 20px;
-     --paragraph-mobile: 16px;
+     /* rem: Schriftgrösse HTML-Wurzelelement --> Pixelwert / 16 = rem */
 
-  /* FARBEN LIGHT MODE */   
-      --background-2: #F8F3E9;
-      --text-2: #30272C;
-      --text-1: #FFFFFF;
-      --primary: #EDBCDB;
+     /* FARBEN LIGHT MODE */
       --background-1: #803F59;
+      --background-2: #F8F3E9;
+      --text-1: #FFFFFF;
+      --text-2: #30272C;
+      --primary: #EDBCDB;
+
+ }
+
+     /* FARBEN - DARK MODE */
+
+     [data-theme="dark"] {
+         --background-1: #301625;
+         --background-2: #57263F;
+         --text-1: #FFFFFF;
+         --text-2: #F5DCEB;
+         --primary: #EDBCDB;
  }
 
 /* GRUNDEINSTELLUNGEN */
@@ -54,7 +65,7 @@
 
 body {
     margin: 0;
-    font-family: var(--font-family);
+    font-family: var(--font-family), sans-serif;
     font-weight: var(--font-regular);
     background-color: var(--background-2);
     color: var(--text-2);
@@ -87,10 +98,14 @@ nav a {
     font-size: var(--h4);
     font-weight: var(--font-bold);
     text-decoration: none;
+    transition: 0.2s; /*Dauer des Übergangs in Sek*/
 }
-
 nav a.active {
     color: var(--primary);
+}
+
+nav a:hover {
+    transform: scale(1.1);
 }
 
 /* DARK MODE SYMBOL EINSTELLUNGEN */
@@ -106,6 +121,10 @@ nav a.active {
     display: block;
 }
 
+[data-theme="dark"] .theme-button img {
+    content: url("../images/icons/darkmode.svg");
+}
+
 /* HERO SECTION */
 
    .hero {
@@ -115,6 +134,7 @@ nav a.active {
       justify-content: space-between;
       padding-left: 11%;
       padding-right: 2%;
+      padding-bottom: 50px;
    }
 
    .hero-text {
@@ -149,7 +169,7 @@ nav a.active {
     display: grid;
     grid-template-columns: 40% 1fr;
     column-gap: 4%;
-    row-gap: 100px;
+    row-gap: 120px;
     padding: 150px 11%;
 }
 
@@ -157,12 +177,12 @@ nav a.active {
     grid-row: 1 / 3;
     display: flex;
     flex-direction: column;
-    gap: 75px;
+    gap: 50px;
 }
 
 .illustrations img {
     width: 100%;
-    max-width: 344px;
+    max-width: 320px;
     height: auto;
     display: block;
 }
@@ -242,6 +262,10 @@ footer  {
 .footer-left a {
     color: var(--text-1);
     text-decoration: none;
+    transition: 0.2s;
+}
+.footer-left a:hover {
+    transform: scale(1.1);
 }
 
 footer hr {
@@ -290,7 +314,8 @@ footer hr {
     font-size: var(--h4);
     line-height: 1.5;
     color: var(--primary);
-    margin: 50px 0 20px;
+    margin: 50px 0 40px;
+    /*50px Abstand, 0 Abstand links und rechts, 40px Abstand unten */
 }
 
 .about {
@@ -301,21 +326,476 @@ footer hr {
 }
 
 .about img {
-    width: 100%;
+    width: 124%;
     height: auto;
     margin-top: 68px;
     display: block;
+    position: relative;
+    left: -20px; /* verschiebt Bild nach links */
 }
 
 .favorites {
-    list-style-image: url("../images/icons/star.svg");
-    padding-left: 50px;
+    list-style: none; /* Entfernt normale Aufzählungspunkte */
+    padding: 0; /* Innenabstand der Liste 0*/
 }
 
 .favorites li {
-    padding-left: 10px;
-    margin-bottom: 25px;
+    background-image: url("../images/icons/star-light.svg");
+    background-repeat: no-repeat; /*keine wiederholung von Stern*/
+    background-size: 39px; /*legt die sternbreite fest*/
+    background-position: left center; /*Stern links, vertikal mittig*/
+    padding-left: 56px; /*Sternbreite + Abstand zum Text*/
+    min-height: 39px; /*Mindesthöhe Listeneintrag*/
+    display: flex;
+    align-items: center; /*Text Zentrierung vertikal*/
+    margin-bottom: 29px; /*Abstand zum nächsten Listeneintrag*/
 }
+
+[data-theme="dark"] .favorites li {
+    background-image: url("../images/icons/star-dark.svg");
+}
+
+/* CONTATTO */
+
+.contact-page header {
+    background-color: var(--background-2);
+}
+
+.lustaufeinenkaffee {
+    display: flex; /*ordnet bild und überschrift nebeneinander an*/
+    align-items: center;
+    gap: 4%; /*abstand zwischen bild und überschrift*/
+    padding: 135px 17% 0 15%;
+}
+
+.lustaufeinenkaffee img {
+    width: 48%;
+    height: auto;
+    display: block;
+}
+
+.lustaufeinenkaffee h1 {
+    font-size: var(--h1);
+    line-height: 1.2; /*Zeilenabstand der Überschrift*/
+    color: var(--text-2);
+    margin: 0;
+    width: 48%;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column; /*Ordnet alle Formularelemente untereinander an*/
+    width: 58%;
+    margin: 180px auto;
+}
+
+.contact-form label {
+    margin-bottom: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background-color: var(--background-2);
+    color: var(--text-2);
+    border: 3px solid var(--text-2);
+    border-radius: 10px; /*Rundet Ecken der Felder ab*/
+    font-family: var(--font-family), sans-serif;
+    font-size: var(--paragraph);
+    padding: 15px; /*Innenabstand zum Rahmen*/
+    margin-bottom: 25px; /*Abstand zum nächsten Feld*/
+}
+
+.contact-form input {
+    height: 72px;
+}
+
+.contact-form textarea {
+    height: 213px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.contact-form .button {
+    align-self: flex-end; /*Richtet Button rechts aus*/
+    width: 180px;
+    height: 72px;
+    background-color: var(--background-2);
+    color: var(--text-2);
+    border: 3px solid var(--text-2);
+    border-radius: 10px;
+    font-family: var(--font-family), sans-serif;
+    font-size: var(--paragraph);
+    margin-top: 40px;
+    cursor: pointer; /*Zeigt einen Handcursor beim Darüberfahren*/
+}
+
+/* CONTACT THANK YOU */
+
+.contact-thankyou header {
+    background-color: var(--background-2);
+}
+
+.thankyou {
+    display: flex;
+    align-items: center;
+    gap: 4%;
+    padding: 150px 17% 250px 19%;
+}
+
+.thankyou img {
+    width: 43%;
+    height: auto;
+    display: block;
+}
+
+.thankyou h1 {
+    font-size: var(--h2);
+    line-height: 1.2; /*Zeilenabstand der Überschrift*/
+    color: var(--text-2);
+    margin: 0 0 30px;
+    width: 51%;
+}
+
+/* IMPRESSUM */
+
+.impressum header {
+    background-color: var(--background-2);
+}
+
+.impressum-text {
+    padding: 80px 13% 150px;
+    /* Innenabstand Element */
+}
+
+.impressum-text h1 {
+    font-size: var(--h2);
+    line-height: 1.2;
+    color: var(--text-2);
+    margin: 0 0 60px;
+}
+
+.impressum-text h2 {
+    font-size: var(--h4);
+    line-height: 1.2;
+    color: var(--text-2);
+    margin: 0; /*Browser verwendet sonst eigene Abstände*/
+}
+
+.impressum-text p {
+    font-size: var(--paragraph);
+    line-height: 1.5;
+    color: var(--text-2);
+    margin: 0 0 30px;
+}
+
+/* -------------------------------------------------------------------
+MOBILE VERSION
+------------------------------------------------------------------- */
+
+.burger-button {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    /* Schriftgrössen gelten nur bis Breite von 640px */
+
+    :root {
+        --heading: var(--heading-mobile);
+        --h1: var(--h1-mobile);
+        --h2: var(--h2-mobile);
+        --h3: var(--h3-mobile);
+        --h4: var(--h4-mobile);
+        --paragraph: var(--paragraph-mobile);
+    }
+
+
+    /* HEADER MOBILE */
+
+    body:has(.hero) {
+        background-color: var(--background-1);
+    }
+
+    .story,
+    .instructions {
+        background-color: var(--background-2);
+    }  /* Hintergrund von Body inklusive Browserbereiche */
+
+    header {
+        padding: 55px 12% 0;
+    }
+    
+    .theme-button img {
+        width: 38px;
+    }
+    
+    nav {
+        display: none;
+    }
+
+    /* BURGERMENÜ MOBILE */
+
+    .burger-button {
+        display: block;
+        background: none;
+        border: none;
+        padding: 7px 0 0;
+        cursor: pointer;
+    }
+
+    .burger-button img {
+        width: 31px;
+        display: block;
+    }
+
+    header.menu-open {
+        position: fixed;
+        inset: 0;
+        background-color: var(--background-2);
+        align-content: flex-start;
+        flex-wrap: wrap;
+        z-index: 10;
+    }
+
+    .menu-open nav {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 80px;
+        margin-top: 220px;
+    }
+
+    .menu-open nav a {
+        font-size: var(--h2);
+        color: var(--text-2);
+    }
+
+    .menu-open .burger-button img {
+        content: url("../images/icons/closecross-light.svg");
+        width: 23px;
+    }
+
+    /* DARK MODE MOBILE */
+
+    [data-theme="dark"] .burger-button img {
+        content: url("../images/icons/burgermenu-dark.svg");
+    }
+
+    [data-theme="dark"] .menu-open .burger-button img {
+        content: url("../images/icons/closecross-dark.svg");
+    }
+
+    /* HERO MOBILE */
+
+    .hero {
+        flex-direction: column-reverse;
+        padding: 40px 5% 150px;
+    }
+
+    .hero img {
+        width: 100%;
+        margin-left: 8%;
+        filter: drop-shadow(-53px 15px 50px rgba(0, 0, 0, 0.25));
+    }
+
+    .hero-text {
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .hero p {
+        padding-left: 0;
+        margin-top: 20px;
+    }
+
+/* STORY MOBILE */
+
+    .story {
+        grid-template-columns: 1fr;
+        row-gap: 60px;
+        padding: 70px 16%;
+    }
+
+    .dolcevita {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .illustrations {
+        grid-row: 2;
+        flex-direction: row;
+        gap: 0;
+    }
+
+    .illustrations img {
+        width: 33%;
+    }
+
+    .coffeepink {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+/* INSTRUCTIONS (So funktioniert's) MOBILE */
+
+    .instructions {
+        padding: 30px 6% 100px;
+    }
+
+    .instructions h2 {
+        margin-bottom: 65px;
+    }
+
+    .instructions-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        width: 76%;
+    }
+
+/* FOOTER MOBILE */
+
+    footer {
+        padding: 25px 16%;
+    }
+
+    footer hr {
+        margin: 15px 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    /* LA BARISTA MOBILE */
+
+    .about-page h1 {
+        margin: 65px 0 40px;
+    }
+
+    .about {
+        display: block;
+        padding: 0 16% 90px;
+    }
+
+    .about img {
+        width: 135%;
+        margin: 0 auto 80px;
+        left: -17%;
+    }
+
+    .about-text h3 {
+        margin: 40px 0 20px;
+    }
+
+    .favorites li {
+        background-size: 20px;
+        padding-left: 37px;
+        margin-bottom: 10px;
+    }
+
+
+    /* CONTATTO MOBILE */
+
+    .lustaufeinenkaffee {
+        padding: 100px 16% 0;
+        gap: 0;
+        position: relative;
+    }
+
+    .lustaufeinenkaffee img {
+        width: 26%;
+        position: absolute;
+        left: 12%;
+        bottom: 0;
+    }
+
+    .lustaufeinenkaffee h1 {
+        width: 100%;
+        text-align: right;
+    }
+
+    .contact-form {
+        width: 68%;
+        margin: 70px auto 100px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form .button {
+        border-width: 1px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .contact-form input {
+        height: 40px;
+    }
+
+    .contact-form textarea {
+        height: 70px;
+    }
+
+    .contact-form .button {
+        width: 80px;
+        height: 40px;
+        margin-top: 30px;
+    }
+
+
+    /* CONTACT THANK YOU MOBILE */
+
+    .thankyou {
+        flex-direction: column-reverse;
+        padding: 80px 0 20px;
+    }
+
+    .thankyou h1 {
+        width: 64%;
+        margin-left: auto;
+        margin-bottom: 20px;
+    }
+
+    .thankyou img {
+        width: 95%;
+        margin-left: -60px;
+        align-self: flex-start;
+    }
+
+
+    /* IMPRESSUM MOBILE */
+
+    .impressum-text {
+        padding: 80px 16% 100px;
+        overflow-wrap: break-word;
+    }
+
+    .impressum-text h1 {
+        margin-bottom: 30px;
+    }
+
+    .impressum-text p {
+        margin-bottom: 20px;
+    }
+
+
+}
+
+
+
+
+
+
 
 
 

@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contatto</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-toggle.js" defer></script>
+  <script src="js/burgermenu.js" defer></script>
+  <!-- defer führt erst aus wenn HTML eingelesen ist -->
 </head>
 
 
@@ -13,12 +16,19 @@
 
 <header>
 
-  <button class="theme-button" type="button" aria-label="Farbmodus wechseln">
+    <button id="toggle-theme" class="theme-button" type="button" aria-label="Farbmodus wechseln">
     <img src="images/icons/lightmode.svg" alt="Farbmodus zu dunkel wechseln">
 
   </button>
 
-  <nav>
+  <button class="burger-button" type="button"
+          aria-label="Menü öffnen"
+          aria-expanded="false"
+          aria-controls="main-nav">
+    <img src="images/icons/burgermenu-light.svg" alt="">
+  </button>
+
+  <nav id="main-nav">
     <a href="index.html">Il bialetti</a>
     <a href="about.html">La barista</a>
     <a href="contact.html" class="active">Contatto</a>
@@ -28,25 +38,27 @@
 
 <main>
 
-  <h1>LUST AUF EINEN KAFFEE?</h1>
+  <section class="lustaufeinenkaffee">
 
-  <section class="contact-form">
     <img src="images/illustrations/kaffeekanne.png" alt="Bialetti Figur mit Kaffeekanne">
 
+    <h1>LUST AUF EINEN KAFFEE?</h1>
+
+  </section>
+
     <form action="contact-thankyou.html" class="contact-form" method="get">
-        <label for="name">Vorname / Name:</label>
-        <input type="text" id="name">
+      <label for="name">Vorname / Name</label>
+      <input type="text" id="name">
 
-      <label for="email">E-Mail:</label>
-      <input type="email" id="email">
+      <label for="email">E-Mail</label> <!-- Beschriftung des Formularfeldes -->
+      <input type="email" id="email"> <!-- Einzeiliges Namenfeld -->
 
-      <label for="nachricht">Nachricht:</label>
-      <textarea id="nachricht" rows="5"></textarea>
+      <label for="nachricht">Nachricht</label>
+      <textarea id="nachricht" rows="5"></textarea> <!-- Mehrzeiliges Namenfeld -->
 
       <button type="submit" class="button">Senden</button>
 
-    </form>
-  </section>
+    </form> <!-- umschliesst das gesamte formular -->
 
 </main>
 
