@@ -63,6 +63,10 @@
     box-sizing: border-box;
 }
 
+img {
+    height: auto; /*Bildhöhe passt sich Bildbreite an*/
+}
+
 body {
     margin: 0;
     font-family: var(--font-family), sans-serif;
@@ -71,6 +75,13 @@ body {
     color: var(--text-2);
     font-size: var(--paragraph);
     line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
 }
 
 h1, h2, h3 {
@@ -158,8 +169,8 @@ nav a:hover {
 
    .hero img {
        width: 50%;
+       min-width: 0;
        max-width: 672px;
-       height: auto;
        filter: drop-shadow(-236px 105px 50px rgba(0, 0, 0, 0.4));
    }
 
@@ -183,7 +194,6 @@ nav a:hover {
 .illustrations img {
     width: 100%;
     max-width: 320px;
-    height: auto;
     display: block;
 }
 
@@ -226,7 +236,6 @@ nav a:hover {
 
 .step img {
     width: 100%;
-    height: auto;
     display: block;
 }
 
@@ -327,7 +336,6 @@ footer hr {
 
 .about img {
     width: 124%;
-    height: auto;
     margin-top: 68px;
     display: block;
     position: relative;
@@ -370,7 +378,7 @@ footer hr {
 
 .lustaufeinenkaffee img {
     width: 48%;
-    height: auto;
+    min-width: 0; /*darf bei platzmangel kleiner werden*/
     display: block;
 }
 
@@ -380,6 +388,7 @@ footer hr {
     color: var(--text-2);
     margin: 0;
     width: 48%;
+    min-width: 440px; /*Überschrift erhält genügend Platz*/
 }
 
 .contact-form {
@@ -416,8 +425,7 @@ footer hr {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    outline: none;
-    border-color: var(--primary);
+    outline: 2px solid var(--text-2); /* Vergrösserung des Formularfeld-Randes*/
 }
 
 .contact-form .button {
@@ -432,6 +440,13 @@ footer hr {
     font-size: var(--paragraph);
     margin-top: 40px;
     cursor: pointer; /*Zeigt einen Handcursor beim Darüberfahren*/
+    transition: 0.2s;
+}
+
+.contact-form .button:hover {
+    transform: scale(1.1);
+    background-color: var(--text-2);
+    color: var(--background-2);
 }
 
 /* CONTACT THANK YOU */
@@ -449,7 +464,6 @@ footer hr {
 
 .thankyou img {
     width: 43%;
-    height: auto;
     display: block;
 }
 
@@ -487,9 +501,6 @@ footer hr {
 }
 
 .impressum-text p {
-    font-size: var(--paragraph);
-    line-height: 1.5;
-    color: var(--text-2);
     margin: 0 0 30px;
 }
 
@@ -502,7 +513,7 @@ MOBILE VERSION
 }
 
 @media (max-width: 1023px) {
-    /* Schriftgrössen gelten nur bis Breite von 640px */
+    /* Schriftgrössen gelten nur bis Breite von 1023px */
 
     :root {
         --heading: var(--heading-mobile);
@@ -655,6 +666,7 @@ MOBILE VERSION
         grid-template-columns: 1fr;
         gap: 40px;
         width: 76%;
+        max-width: 400px;
     }
 
 /* FOOTER MOBILE */
@@ -686,8 +698,10 @@ MOBILE VERSION
 
     .about img {
         width: 135%;
-        margin: 0 auto 80px;
-        left: -17%;
+        margin: 0 0 80px;
+        left: 50%; /* Positioniert das Bild ab der Mitte */
+        transform: translateX(-50%);
+        /* Verschiebt das Bild um die Hälfte seiner eigenen Breite nach links */
     }
 
     .about-text h3 {
@@ -711,6 +725,7 @@ MOBILE VERSION
 
     .lustaufeinenkaffee img {
         width: 26%;
+        max-width: 110px;
         position: absolute;
         left: 12%;
         bottom: 0;
@@ -718,6 +733,7 @@ MOBILE VERSION
 
     .lustaufeinenkaffee h1 {
         width: 100%;
+        min-width: 0;
         text-align: right;
     }
 
@@ -758,6 +774,8 @@ MOBILE VERSION
     .thankyou {
         flex-direction: column-reverse;
         padding: 80px 0 20px;
+        max-width: 450px;
+        margin: 0 auto;
     }
 
     .thankyou h1 {
@@ -788,7 +806,19 @@ MOBILE VERSION
         margin-bottom: 20px;
     }
 
+    /* RESPONSIVE BILDGRÖSSEN */
 
+    .hero img,
+    .about img,
+    .thankyou img {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 380px) {
+    .lustaufeinenkaffee img {
+        left: 4%;
+    }
 }
 
 
